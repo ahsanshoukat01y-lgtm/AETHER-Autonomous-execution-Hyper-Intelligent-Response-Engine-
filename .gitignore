@@ -1,0 +1,48 @@
+# =============================================================================
+#  AETHER — .gitignore
+#  CRITICAL: The .env file contains API keys and must NEVER be committed.
+# =============================================================================
+
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example          # Allow committing the safe example template
+*.env
+secrets.json
+api_keys.txt
+
+# ── AETHER runtime data ───────────────────────────────────────────────────────
+data/memory.db         # SQLite memory (user-specific, can be large)
+data/preferences.json  # User preferences (may contain personal info)
+logs/                  # Log files (can contain command history)
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env.bak
+
+# ── Audio temp files (edge-tts output) ───────────────────────────────────────
+*.mp3
+*.wav
+*.tmp
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

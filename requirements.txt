@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AETHER v2.1.0 — Python Dependencies
+#  Install: pip install -r requirements.txt
+#
+#  Python 3.10+ (3.12 recommended).
+#  On Windows: if pyaudio fails to build →  pip install pipwin && pipwin install pyaudio
+#  On Linux:   sudo apt install portaudio19-dev python3-tk espeak ffmpeg
+#  On macOS:   brew install portaudio ffmpeg
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core (required) ───────────────────────────────────────────────────────────
+requests>=2.31.0                  # HTTP client — ALL AI providers (Claude / OpenAI / DeepSeek) + search
+python-dotenv>=1.0.1              # Loads the .env file with your API keys
+
+# ── GUI ───────────────────────────────────────────────────────────────────────
+customtkinter>=5.2.2              # The AETHER window (interface.py)
+
+# ── Voice input (STT) ─────────────────────────────────────────────────────────
+SpeechRecognition>=3.10.4
+pyaudio>=0.2.14                   # Microphone capture (needs PortAudio)
+
+# ── Voice output (TTS) ────────────────────────────────────────────────────────
+edge-tts>=6.1.12                  # Neural voices (English / Urdu / Hindi — online)
+pyttsx3>=2.90                     # Offline fallback voice
+pygame>=2.5.2                     # Plays edge-tts audio
+
+# ── System control & monitoring ───────────────────────────────────────────────
+psutil>=5.9.0                                 # PC health, process & security monitoring
+pycaw>=20240210; sys_platform == "win32"      # Windows volume control
+comtypes>=1.4.4; sys_platform == "win32"
+send2trash>=1.8.3                 # Safe delete (Recycle Bin) — AETHER never deletes permanently
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  RUN
+#    python main.py                  # voice + GUI window
+#    python main.py --text --gui     # GUI window, typed commands (no microphone)
+#    python main.py --text           # plain text console
+#    python main.py --no-gui         # voice only
+#    python main.py --no-ai          # offline rule engine only
+# ─────────────────────────────────────────────────────────────────────────────
